@@ -1,0 +1,24 @@
+<script>
+(function() {
+    // 1. Panggil widget Tidio secara global
+    var tidioScript = document.createElement('script');
+    tidioScript.src = "//code.tidio.co/qaisdfelwxym9vuwlyz7xm3mex3rwpd3.js";
+    tidioScript.async = true;
+    document.body.appendChild(tidioScript);
+
+    // 2. Filter CSS: Sembunyikan widget secara paksa HANYA jika siswa BELUM LOGIN
+    // Moodle mendeteksi user belum login lewat class 'notloggedin' pada tag body
+    if (document.body.classList.contains('notloggedin')) {
+        var style = document.createElement('style');
+        style.innerHTML = `
+            #tidio-chat, .tidio-chat, #tidio-chat-iframe, [id^="tidio-chat"] { 
+                display: none !important; 
+                visibility: hidden !important; 
+                opacity: 0 !important; 
+                pointer-events: none !important; 
+            }
+        `;
+        document.head.appendChild(style);
+    }
+})();
+</script>
